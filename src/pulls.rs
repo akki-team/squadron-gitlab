@@ -121,6 +121,7 @@ pub fn pull_of(found: &Value, reviewers: &Value, approvals: &Value, me: &str) ->
         conflicts: found["has_conflicts"] == true,
         delete_branch: delete_branch(found),
         delete_branch_settable: true,
+        auto_merge: state == "open" && found["merge_when_pipeline_succeeds"] == true,
         ..Pull::default()
     }
 }
@@ -228,6 +229,21 @@ mod tests {
             Some(false)
         );
         assert!(pull_of(&json!({}), &Value::Null, &Value::Null, "").delete_branch_settable);
+    }
+
+    #[test]
+    fn tells_whether_gitlab_merges_it_by_itself() {
+        let auto = |found: Value| pull_of(&found, &Value::Null, &Value::Null, "").auto_merge;
+        assert!(auto(
+            json!({ "state": "opened", "merge_when_pipeline_succeeds": true })
+        ));
+        assert!(!auto(
+            json!({ "state": "opened", "merge_when_pipeline_succeeds": false })
+        ));
+        assert!(!auto(json!({ "state": "opened" })));
+        assert!(!auto(
+            json!({ "state": "merged", "merge_when_pipeline_succeeds": true })
+        ));
     }
 
     #[test]
