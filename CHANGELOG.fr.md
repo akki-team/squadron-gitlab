@@ -1,5 +1,9 @@
 # Journal des modifications
 
+## 0.4.0 · 2026-12-14
+
+- Une merge request réglée pour fusionner une fois son pipeline réussi le signale à Squadron : un agent qui l’attend apparaît en tâche de fond plutôt qu’en attente de votre part
+
 ## 0.3.0 · 2026-11-20
 
 - Ouvrez une merge request depuis Squadron une fois la branche d’un agent poussée, en brouillon si vous le souhaitez

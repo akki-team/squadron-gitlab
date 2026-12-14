@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.0 · 2026-12-14
+
+- A merge request set to merge once its pipeline succeeds tells Squadron, so an agent waiting for it shows as a background task rather than waiting for you
+
 ## 0.3.0 · 2026-11-20
 
 - Open a merge request from Squadron once an agent pushed its branch, as a draft if you like
